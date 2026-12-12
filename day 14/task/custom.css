@@ -1,0 +1,119 @@
+/* Brand Colors */
+:root {
+  --primary-color: #0d6efd;
+  --secondary-color: #6610f2;
+  --dark-color: #212529;
+  --light-color: #f8f9fa;
+}
+
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: var(--dark-color);
+}
+
+/* Navbar */
+.navbar-brand {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.nav-link {
+  font-weight: 500;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: white;
+  padding: 100px 20px;
+}
+
+.hero h1 {
+  font-size: 45px;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+/* Section Titles */
+section h2 {
+  font-weight: bold;
+}
+
+/* Feature Cards */
+.feature-card {
+  transition: transform 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Product Cards */
+.product-card {
+  height: 100%;
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  height: 200px;
+  object-fit: contain;
+  padding: 15px;
+}
+
+/* Pricing Cards */
+.pricing-card {
+  transition: transform 0.3s;
+}
+
+.pricing-card:hover {
+  transform: scale(1.03);
+}
+
+/* Contact Section */
+#contact {
+  background-color: var(--light-color);
+}
+
+/* Footer */
+footer {
+  background-color: var(--dark-color);
+  color: white;
+  padding: 25px 0;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #0d6efd;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .hero {
+    padding: 70px 15px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+}

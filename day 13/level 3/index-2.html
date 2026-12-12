@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Retry API Request</title>
+  </head>
+  <body>
+    <h2>Retry API Request</h2>
+
+    <button onclick="loadData()">Load Data</button>
+
+    <div id="result"></div>
+
+    <script>
+      async function getJSON(url, retries = 2) {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+              throw new Error("HTTP Error: " + response.status);
+            }
+
+            return await response.json();
+          } catch (error) {
+            if (attempt === retries) {
+              throw new Error("Failed after 2 retries: " + error.message);
+            }
+
+            console.log("Retrying... Attempt:", attempt + 1);
+          }
+        }
+      }
+
+      async function loadData() {
+        const result = document.getElementById("result");
+
+        result.innerHTML = "Loading...";
+
+        try {
+          const data = await getJSON(
+            "https://jsonplaceholder.typicode.com/users/1",
+          );
+
+          result.innerHTML = `
+                    <h3>${data.name}</h3>
+                    <p>Email: ${data.email}</p>
+                    <p>City: ${data.address.city}</p>
+                `;
+        } catch (error) {
+          result.textContent = error.message;
+        }
+      }
+    </script>
+  </body>
+</html>

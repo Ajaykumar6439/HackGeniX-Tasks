@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Data Explorer</h1>
+      <p>Explore products from a live API</p>
+    </header>
+
+    <main>
+      <input type="text" id="searchInput" placeholder="Search products..." />
+
+      <p id="loading">Loading products...</p>
+      <p id="empty" class="hidden">No products found!</p>
+      <p id="error" class="hidden">Something went wrong!</p>
+
+      <div id="productList" class="product-grid"></div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
